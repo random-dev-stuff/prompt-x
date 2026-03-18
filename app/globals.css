@@ -43,7 +43,7 @@
   --radius-xl: calc(var(--radius) + 4px);
 }
 
-:root {
+/* :root {
   --radius: 0.625rem;
   --background: oklch(1 0 0);
   --foreground: oklch(0.145 0 0);
@@ -76,9 +76,9 @@
   --sidebar-accent-foreground: oklch(0.205 0 0);
   --sidebar-border: oklch(0.922 0 0);
   --sidebar-ring: oklch(0.708 0 0);
-}
+} */
 
-.dark {
+/* .dark {
   --background: oklch(0.145 0 0);
   --foreground: oklch(0.985 0 0);
   --card: oklch(0.205 0 0);
@@ -118,5 +118,83 @@
   }
   body {
     @apply bg-background text-foreground;
+  }
+} */
+
+/* ---------------------------------------------
+   CSS VARIABLES (SAFE FOR NEXT.JS)
+---------------------------------------------- */
+@layer base {
+  :root {
+    --background: hsl(240 10% 3.9%);
+    --foreground: hsl(0 0% 98%);
+
+    --card: hsl(240 10% 6%);
+    --card-foreground: hsl(0 0% 98%);
+
+    --popover: hsl(240 10% 6%);
+    --popover-foreground: hsl(0 0% 98%);
+
+    --primary: hsl(238 77% 63%);
+    --primary-foreground: hsl(0 0% 100%);
+
+    --secondary: hsl(240 10% 15%);
+    --secondary-foreground: hsl(0 0% 98%);
+
+    --muted: hsl(240 10% 12%);
+    --muted-foreground: hsl(240 5% 64.9%);
+
+    --accent: hsl(328 86% 70%);
+    --accent-foreground: hsl(0 0% 100%);
+
+    --tertiary: hsl(271 91% 65%);
+    --tertiary-foreground: hsl(0 0% 100%);
+
+    --destructive: hsl(0 84.2% 60.2%);
+    --destructive-foreground: hsl(0 0% 98%);
+
+    --border: hsl(240 10% 15%);
+    --input: hsl(240 10% 15%);
+    --ring: hsl(238 77% 63%);
+
+    --radius: 0.75rem;
+
+    --gradient-primary: linear-gradient(
+      135deg,
+      hsl(238 77% 63%),
+      hsl(271 91% 65%)
+    );
+
+    --gradient-accent: linear-gradient(
+      135deg,
+      hsl(328 86% 70%),
+      hsl(271 91% 65%)
+    );
+
+    --glow-primary: 0 0 30px hsl(238 77% 63% / 0.4);
+    --glow-accent: 0 0 30px hsl(328 86% 70% / 0.3);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+  }
+
+  .gradient-text {
+    @apply bg-clip-text text-transparent;
+    background-image: var(--gradient-primary);
+  }
+
+  .card-glow {
+    box-shadow: var(--glow-primary);
+  }
+
+  .card-glow-accent {
+    box-shadow: var(--glow-accent);
   }
 }
